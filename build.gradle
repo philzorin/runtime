@@ -1,0 +1,24 @@
+// Minimal build.gradle to trick JitPack into using a pre-built JAR
+plugins {
+    id 'base'
+    id 'maven-publish'
+}
+
+// === Critical Configuration ===
+publishing {
+    publications {
+        aar(MavenPublication) {  // Changed from 'aar' to 'jar'
+            groupId 'com.github.philzorin'
+            artifactId 'runtime'
+            version '1.0.1'
+            artifact file("runtime.aar")  // Replace toast.aar with toast.jar
+        }
+    }
+}
+
+// Disable ALL tasks except publishing
+tasks.whenTaskAdded { task ->
+    if (!task.name.startsWith('publish')) {
+        task.enabled = false
+    }
+}
